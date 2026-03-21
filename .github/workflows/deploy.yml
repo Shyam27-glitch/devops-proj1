@@ -1,0 +1,29 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Login to AWS ECR
+        uses: aws-actions/amazon-ecr-login@v1
+
+      - name: Build Docker image
+        run: |
+          docker build -t my-app .
+
+      - name: Tag image
+        run: |
+          docker tag my-app:latest 954976303825.dkr.ecr.ap-south-1.amazonaws.com/my-app:latest
+
+      - name: Push image to ECR
+        run: |
+          docker push 954976303825.dkr.ecr.ap-south-1.amazonaws.com/my-app:latest
