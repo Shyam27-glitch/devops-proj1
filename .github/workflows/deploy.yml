@@ -40,3 +40,4 @@ jobs:
       - name: Push Docker image
         run: |
           docker push ${{ secrets.ECR_REPOSITORY }}:latest
+      # trigger deployment
